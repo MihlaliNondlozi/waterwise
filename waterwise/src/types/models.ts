@@ -134,6 +134,27 @@ export interface CommunityAlert {
 }
 
 /**
+ * Water Assistance Provider
+ * Local plumber and emergency service metadata
+ */
+export interface WaterAssistanceProvider {
+  id: string
+  name: string
+  phone: string
+  email: string
+  distance: string
+  specialization: string[]
+  rating: number
+  availability: "Available" | "Limited" | "Offline"
+  status: string
+  website?: string
+  coordinates: {
+    latitude: number
+    longitude: number
+  }
+}
+
+/**
  * Plumber Reference
  * Local plumber/contractor information
  */
