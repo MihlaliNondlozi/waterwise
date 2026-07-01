@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { getReadings } from "@/src/lib/storage"
+import { useWaterWise } from "@/src/contexts/WaterWiseContext"
 import { formatCurrency, formatLitres } from "@/src/lib/water-utils"
 import type { MeterReading } from "@/src/lib/types"
 import PageHeader from "@/src/components/PageHeader"
@@ -15,12 +15,24 @@ export default function HistoryPage() {
   const [search, setSearch] = useState("")
   const [sortAsc, setSortAsc] = useState(false)
   const [filterMonth, setFilterMonth] = useState("")
+  // Call hook at top-level
+  const { consumptionRecords } = useWaterWise()
 
   useEffect(() => {
-    setReadings(getReadings())
-  }, [])
+    const mapped = consumptionRecords.map((r) => ({
+      id: r.id,
+      month: r.month,
+      year: r.year,
+      meterReading: r.currentReading,
+      usage: r.usage,
+      cost: r.cost,
+      capturedAt: r.recordedAt,
+    }))
+    setReadings(mapped)
+  }, [consumptionRecords])
 
-  const months = useMemo(() => [...new Set(readings.map((r) => r.month))], [readings])
+  // Always show all 12 months in the UI; filter will select available data
+  const months = useMemo(() => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], [])
 
   const filtered = useMemo(() => {
     let result = [...readings]

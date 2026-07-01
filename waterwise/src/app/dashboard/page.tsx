@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import MetricCard from "@/src/components/MetricCard"
 import RecommendationCard from "@/src/components/RecommendationCard"
-import { getReadings, getSettings } from "@/src/lib/storage"
+import { useWaterWise } from "@/src/contexts/WaterWiseContext"
 import {
   formatLitres,
   formatCurrency,
@@ -25,11 +25,22 @@ import type { MeterReading } from "@/src/lib/types"
 export default function Dashboard() {
   const [readings, setReadings] = useState<MeterReading[]>([])
   const [mounted, setMounted] = useState(false)
+  // Call hook at top-level to comply with Rules of Hooks
+  const { consumptionRecords, household: ctxHousehold } = useWaterWise()
 
   useEffect(() => {
-    setReadings(getReadings())
+    const mapped = consumptionRecords.map((r) => ({
+      id: r.id,
+      month: r.month,
+      year: r.year,
+      meterReading: r.currentReading,
+      usage: r.usage,
+      cost: r.cost,
+      capturedAt: r.recordedAt,
+    }))
+    setReadings(mapped)
     setMounted(true)
-  }, [])
+  }, [consumptionRecords])
 
   if (!mounted) {
     return (
@@ -39,7 +50,8 @@ export default function Dashboard() {
     )
   }
 
-  const settings = getSettings()
+  // derive settings/household from context when possible
+  const settings = { household: ctxHousehold ?? { householdSize: 3, pool: false, garden: false, pets: 0 } } as any
   const latest = getLatestReading(readings)
   const recommended = getRecommendedMonthlyUsage(settings.household)
   const usage = latest?.usage ?? 18500
