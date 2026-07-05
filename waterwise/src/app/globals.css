@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --water-50: oklch(0.97 0.02 230);
+  --water-100: oklch(0.93 0.04 230);
+  --water-500: oklch(0.62 0.17 230);
+  --water-600: oklch(0.52 0.17 230);
+  --water-700: oklch(0.45 0.15 230);
+  --background: oklch(0.98 0.012 230);
+  --foreground: oklch(0.2 0.02 230);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 230);
+  --primary: oklch(0.55 0.18 230);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.04 230);
+  --secondary-foreground: oklch(0.35 0.08 230);
+  --muted: oklch(0.95 0.02 230);
+  --muted-foreground: oklch(0.48 0.04 230);
+  --accent: oklch(0.65 0.15 155);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.04 230);
+  --input: oklch(0.92 0.03 230);
+  --ring: oklch(0.55 0.18 230);
+  --destructive: oklch(0.55 0.2 25);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 230);
+  --foreground: oklch(0.95 0.01 230);
+  --card: oklch(0.2 0.025 230);
+  --card-foreground: oklch(0.95 0.01 230);
+  --primary: oklch(0.65 0.15 230);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.25 0.03 230);
+  --secondary-foreground: oklch(0.9 0.01 230);
+  --muted: oklch(0.25 0.02 230);
+  --muted-foreground: oklch(0.65 0.02 230);
+  --accent: oklch(0.6 0.15 155);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.3 0.02 230);
+  --input: oklch(0.3 0.02 230);
+  --ring: oklch(0.65 0.15 230);
+  --destructive: oklch(0.6 0.2 25);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: color-mix(in oklch, var(--card) 85%, var(--water-50) 15%);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklch, var(--water-500) 20%, var(--border) 80%);
+  box-shadow: 0 1px 3px color-mix(in oklch, var(--water-600) 8%, transparent);
+}
+
+.water-card {
+  border-top: 3px solid var(--water-500);
+}
+
+.page-header {
+  background: linear-gradient(180deg, var(--water-50) 0%, var(--card) 100%);
+  border-bottom: 1px solid color-mix(in oklch, var(--water-500) 25%, var(--border));
+}
+
+.water-accent-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 40%, #38bdf8 70%, #0284c7 100%);
+}
+
+.water-wave-decoration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q150 0 300 12 T600 12 T900 12 T1200 12 V24 H0 Z' fill='%230ea5e9' fill-opacity='0.12'/%3E%3C/svg%3E") repeat-x bottom;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklch, var(--water-500) 12%, transparent), transparent),
+    var(--background);
+}
+
+.dark .page-header {
+  background: linear-gradient(180deg, oklch(0.22 0.04 230) 0%, var(--card) 100%);
+}
+
+.dark .page-header h1 {
+  color: #000;
+}
+
+.dark .page-header p {
+  color: #0369a1;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
