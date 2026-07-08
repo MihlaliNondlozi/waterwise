@@ -3,6 +3,7 @@
 
 **Waterwise** is a cross-platform mobile application designed to empower South African consumers and utility providers by automating the traditional, manual process of water sub-meter reading. By leveraging modern Computer Vision and Deep Learning, Waterwise eliminates human error, prevents billing disputes, and provides real-time transparency into household water consumption.
 
+  
 ---
 
 ## 🇿🇦 The South African Context & Challenges
