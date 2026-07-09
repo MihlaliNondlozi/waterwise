@@ -1,0 +1,5 @@
+[
+  { "id": "n1", "title": "Planned Maintenance - North Suburb", "area": "North Suburb", "severity": "warning", "date": "2026-07-01", "description": "Planned maintenance may interrupt supply between 09:00 - 15:00." },
+  { "id": "n2", "title": "Boil Water Notice - Central", "area": "Central", "severity": "critical", "date": "2026-07-07", "description": "Contamination detected; boil water until further notice." },
+  { "id": "n3", "title": "Scheduled Valve Replacement", "area": "Eastside", "severity": "info", "date": "2026-06-20", "description": "Minor interruptions expected during overnight hours." }
+]

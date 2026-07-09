@@ -5,7 +5,7 @@ import PageHeader from "@/src/components/PageHeader"
 import { useWaterWise } from "@/src/contexts/WaterWiseContext"
 import { communitySeedData, getActiveAlerts, getCriticalAlerts } from "@/src/services/communitySeedData"
 import { Card, CardContent } from "@/components/ui/card"
-import WaterAssistanceMap from "@/src/components/community/WaterAssistanceMap"
+import CommunityMap from "@/src/components/community/CommunityMap"
 import { AlertCircle, AlertTriangle, Info, Wrench, CheckCircle2, Filter } from "lucide-react"
 import type { CommunityAlert } from "@/src/types/models"
 
@@ -284,7 +284,7 @@ export default function CommunityPage() {
           </div>
         )}
 
-        <WaterAssistanceMap />
+        <CommunityMap />
 
         {/* Tips Section */}
         <Card className="border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-900">

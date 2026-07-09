@@ -1,0 +1,6 @@
+[
+  { "id": "rand-water", "name": "Rand Water", "phone": "+27111234567", "description": "Regional water utility" },
+  { "id": "municipal", "name": "Local Municipality", "phone": "+27118001234", "description": "Municipal emergency services" },
+  { "id": "leak-hotline", "name": "Emergency Leak Hotline", "phone": "+271800555555", "description": "Report leaks and bursts" },
+  { "id": "waterwise-support", "name": "WaterWise Support", "phone": "+271800000000", "description": "Project support line" }
+]
