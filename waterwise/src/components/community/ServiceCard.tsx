@@ -6,6 +6,21 @@ import type { Service } from "@/src/types/Service"
 import { buildDirectionsUrl } from "@/src/services/directions"
 
 export default function ServiceCard({ service }: { service: Service }) {
+  const url = buildDirectionsUrl(service.coordinates.latitude, service.coordinates.longitude, service.name)
+
+  const handleDirections = () => {
+    try {
+      if (url.startsWith("http")) {
+        window.open(url, "_blank")
+      } else {
+        // app scheme (google.navigation:, geo:, maps:)
+        window.location.href = url
+      }
+    } catch (e) {
+      window.open(url, "_blank")
+    }
+  }
+
   return (
     <div className="rounded-xl border p-3 bg-card">
       <div className="flex items-start justify-between gap-2">
@@ -24,10 +39,8 @@ export default function ServiceCard({ service }: { service: Service }) {
             </Button>
           )}
 
-          <Button asChild size="sm">
-            <a href={buildDirectionsUrl(service.coordinates.latitude, service.coordinates.longitude, service.name)} target="_blank" rel="noreferrer">
-              <MapPin className="mr-2 h-4 w-4" /> Directions
-            </a>
+          <Button size="sm" onClick={handleDirections}>
+            <MapPin className="mr-2 h-4 w-4" /> Directions
           </Button>
 
           {service.website && (

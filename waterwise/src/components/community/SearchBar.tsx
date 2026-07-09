@@ -1,22 +1,43 @@
 "use client"
 
-import { Input } from "@/components/ui/input"
+import { useRef } from "react"
 import { useSearchLocation } from "@/src/hooks/useSearchLocation"
+import type { LatLon } from "@/src/hooks/useLocation"
 
-export default function SearchBar({ onSelect }: { onSelect: (lat: number, lon: number) => void }) {
-  const { query, setQuery, results } = useSearchLocation()
+export default function SearchBar({ onSelect }: { onSelect: (loc: LatLon) => void }) {
+  const { query, setQuery, results, loading } = useSearchLocation("")
+  const containerRef = useRef<HTMLDivElement | null>(null)
 
   return (
-    <div className="relative w-full max-w-md">
-      <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search suburb or town" />
-      {results.length > 0 && (
-        <div className="absolute z-20 mt-1 w-full rounded-md border bg-white dark:bg-gray-800">
-          {results.map((r, i) => (
-            <button key={i} type="button" className="block w-full px-3 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700" onClick={() => onSelect(r.lat, r.lon)}>
-              {r.display_name}
-            </button>
+    <div ref={containerRef} className="w-full">
+      <div className="relative">
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search suburb or city (e.g. Sandton)"
+          className="w-full rounded border px-3 py-2"
+        />
+
+        {loading && <div className="absolute right-2 top-2 text-sm text-gray-500">Searching…</div>}
+      </div>
+
+      {results && results.length > 0 && (
+        <ul className="mt-2 max-h-52 overflow-auto rounded border bg-white p-1 shadow-md">
+          {results.map((r) => (
+            <li
+              key={r.place_id}
+              onClick={() => {
+                const lat = Number(r.lat)
+                const lon = Number(r.lon)
+                onSelect({ latitude: lat, longitude: lon })
+                setQuery("")
+              }}
+              className="cursor-pointer rounded px-2 py-2 hover:bg-gray-100"
+            >
+              <div className="text-sm font-medium">{r.display_name}</div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   )

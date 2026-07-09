@@ -1,6 +1,6 @@
 "use client"
 
-export default function LoadingMap() {
+export default function MapLoading() {
   return (
     <div className="h-[360px] w-full rounded-xl border bg-muted/10 flex items-center justify-center">
       <div className="animate-pulse space-y-2 text-center">
